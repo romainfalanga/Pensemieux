@@ -1,12 +1,16 @@
 {
-  "name": "webapp",
+  "name": "pensemieux",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:sandbox": "wrangler pages dev dist --d1=pensemieux-production --local --ip 0.0.0.0 --port 3000",
     "build": "vite build",
-    "preview": "wrangler pages dev",
-    "deploy": "npm run build && wrangler pages deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "preview": "wrangler pages dev dist --d1=pensemieux-production --local",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name pensemieux",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "db:migrate:local": "wrangler d1 migrations apply pensemieux-production --local",
+    "db:migrate:prod": "wrangler d1 migrations apply pensemieux-production",
+    "db:reset": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local"
   },
   "dependencies": {
     "hono": "^4.12.26"
